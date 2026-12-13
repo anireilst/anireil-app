@@ -19,7 +19,8 @@ check(css.includes("color-scheme: light"), "light color scheme is missing");
 check(css.includes("prefers-reduced-motion"), "reduced-motion styles are missing");
 check(/role="tablist"/i.test(html), "accessible tab list is missing");
 check(/role="tabpanel"/i.test(html), "tab panels are missing");
-check((html.match(/role="tabpanel"/g) || []).length >= 6, "all six tab panels must exist");
+check((html.match(/role="tabpanel"/g) || []).length === 6, "all six tab panels must exist");
+check((html.match(/role="tab"/g) || []).length === 6, "every panel must have a matching tab");
 check(js.includes("ArrowRight") && js.includes("ArrowLeft"), "keyboard tab navigation is missing");
 check(js.includes("/releases/latest"), "latest GitHub release lookup is missing");
 check(js.includes('asset.name.toLowerCase() === "anireil.apk"'), "download must require the exact Anireil.apk asset");
@@ -30,6 +31,8 @@ const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 duplicates.forEach((id) => errors.push("duplicate id: " + id));
 
 const idSet = new Set(ids);
+const tabTargets = [...html.matchAll(/aria-controls="([^"]+)"/g)].map((match) => match[1]);
+tabTargets.forEach((id) => check(idSet.has(id), "tab panel not found: #" + id));
 const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
 anchors.forEach((id) => check(idSet.has(id), "anchor target not found: #" + id));
 
