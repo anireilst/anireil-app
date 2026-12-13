@@ -16,6 +16,8 @@ check(/<meta\s+name="viewport"/i.test(html), "viewport meta tag is missing");
 check(/<title>[^<]+<\/title>/i.test(html), "page title is missing");
 check(/<main\b/i.test(html), "semantic main element is missing");
 check(css.includes("prefers-reduced-motion"), "reduced-motion styles are missing");
+check(css.includes("color-scheme: dark"), "dark color scheme is missing");
+check(!/rostik|ростик/i.test(html + css + js), "legacy mascot markup or behavior remains");
 
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -55,7 +57,6 @@ for (const reference of localReferences) {
 
 check((css.match(/{/g) || []).length === (css.match(/}/g) || []).length, "CSS braces are unbalanced");
 check(js.includes("menu-toggle"), "mobile navigation interaction is missing");
-check(js.includes("rostikButton"), "Rostik interaction is missing");
 
 if (errors.length) {
   console.error("Website checks failed:");

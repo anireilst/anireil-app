@@ -4,7 +4,7 @@
 
 ## Direction
 
-The website uses an editorial, warm, light-first visual identity rather than copying the Android app's dark-violet interface. The visual language is built around warm paper, forest-ink typography, orange accents, expressive spacing, asymmetrical layouts, and the Rostik pixel cat.
+The website uses a dark editorial visual identity aligned with the Anireil Android app: graphite and plum surfaces, soft violet as the primary accent, restrained warm-gold details, expressive typography, generous spacing, and asymmetrical layouts.
 
 ## Development
 

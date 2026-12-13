@@ -22,15 +22,15 @@ Do not copy their layouts, graphics, wording, or brand systems. The goal is a re
 
 Working concept: **Anireil / a place to return to**.
 
-- Light-first editorial design, not a generic dark-violet landing page.
-- Warm paper background: `#f1ecdf`.
-- Forest / graphite ink: `#273b33`.
-- Orange accent: `#e9784d`.
-- Butter yellow: `#e7c972`.
-- Muted blue-green: `#b9d7d0`.
-- Muted lavender is allowed only as a secondary detail.
+- Dark-first editorial design aligned with the Android application's visual direction.
+- Near-black graphite background: `#0c0b12`.
+- Raised plum / charcoal surfaces: `#15131f` and `#211d2c`.
+- Soft violet primary accent: `#a78bfa`, with deeper violet for secondary emphasis.
+- Warm muted gold: `#e7bd78` for small highlights.
+- Main text: `#f4f0fb`; secondary text: `#b8b1c8`.
+- Keep contrast comfortable; avoid pure-black panels and excessive neon/cyberpunk effects.
 - Strong typographic scale, serif italic contrast, asymmetrical but readable sections, restrained motion.
-- Rostik is the site's small companion, reusing the original pixel-art pattern and colors from the Android app's `RostikPixelCat.kt`.
+- The website has no mascot character. Do not reintroduce one without an explicit new decision from the user.
 
 ## Current product facts
 
@@ -61,13 +61,17 @@ Checked against `anireilst/Anireil-Android` documentation on 2026-12-13:
 
 ## Current implementation
 
-- `index.html`: one-page product landing page with app overview, features, Battleship, community mood, Rostik, FAQ, and release status.
+- `index.html`: one-page product landing page with app overview, features, Battleship, community mood, FAQ, and release status.
 - `styles.css`: responsive editorial design system.
-- `app.js`: mobile navigation, header state, scroll reveals, Rostik interaction, and dynamic footer year.
+- `app.js`: mobile navigation, header state, scroll reveals, and dynamic footer year.
 - `scripts/check-site.mjs`: dependency-free structural and local-asset validation.
 - `.github/workflows/quality.yml`: JavaScript syntax and static-site checks on pull requests.
 - `assets/`: original SVG brand and product illustrations.
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
+
+## Design update
+
+On 2026-12-13, the initial light editorial concept was replaced with a dark graphite-and-plum theme. The mascot illustration and its interaction were removed; the brand should stand on its own without a character mascot.
 
 ## Remaining work
 
