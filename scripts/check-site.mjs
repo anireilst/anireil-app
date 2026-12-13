@@ -15,8 +15,14 @@ check(/<html\s+lang="ru"/i.test(html), "index.html must declare lang=ru");
 check(/<meta\s+name="viewport"/i.test(html), "viewport meta tag is missing");
 check(/<title>[^<]+<\/title>/i.test(html), "page title is missing");
 check(/<main\b/i.test(html), "semantic main element is missing");
+check(css.includes("color-scheme: light"), "light color scheme is missing");
 check(css.includes("prefers-reduced-motion"), "reduced-motion styles are missing");
-check(css.includes("color-scheme: dark"), "dark color scheme is missing");
+check(/role="tablist"/i.test(html), "accessible tab list is missing");
+check(/role="tabpanel"/i.test(html), "tab panels are missing");
+check((html.match(/role="tabpanel"/g) || []).length >= 6, "all six tab panels must exist");
+check(js.includes("ArrowRight") && js.includes("ArrowLeft"), "keyboard tab navigation is missing");
+check(js.includes("/releases/latest"), "latest GitHub release lookup is missing");
+check(js.includes('asset.name.toLowerCase() === "anireil.apk"'), "download must require the exact Anireil.apk asset");
 check(!/rostik|ростик/i.test(html + css + js), "legacy mascot markup or behavior remains");
 
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
@@ -56,7 +62,7 @@ for (const reference of localReferences) {
 }
 
 check((css.match(/{/g) || []).length === (css.match(/}/g) || []).length, "CSS braces are unbalanced");
-check(js.includes("menu-toggle"), "mobile navigation interaction is missing");
+check(js.includes("tabNavigation") || js.includes("tabButtons"), "tab navigation interaction is missing");
 
 if (errors.length) {
   console.error("Website checks failed:");
