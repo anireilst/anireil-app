@@ -3,345 +3,321 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b1110">
-    <meta name="description" content="Anireil — Android-приложение для сообщества, общения, профилей и игр. Место, куда хочется возвращаться.">
+    <meta name="theme-color" content="#f7f9f7">
+    <meta name="description" content="Anireil — нативное Android-приложение для общения, профилей, сообщества и игр.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Anireil — место, куда хочется возвращаться">
-    <meta property="og:description" content="Свои люди, личные пространства и игры — в одном приложении.">
+    <meta property="og:title" content="Anireil — своё место в одном приложении">
+    <meta property="og:description" content="Люди, личные профили и игры — в одном пространстве Anireil.">
     <meta property="og:image" content="assets/og-cover.svg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Anireil — место, куда хочется возвращаться</title>
+    <title>Anireil — своё место в одном приложении</title>
     <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-    <div class="announcement-bar">
-      <span class="announcement-dot" aria-hidden="true"></span>
-      <span>ANIREIL FOR ANDROID</span>
-      <span class="announcement-divider" aria-hidden="true"></span>
-      <span class="announcement-note">Новый способ быть ближе к своим</span>
-      <a href="#download" class="announcement-link">О приложении <span aria-hidden="true">↗</span></a>
+    <div class="announcement">
+      <div class="announcement-inner">
+        <span class="announcement-mark" aria-hidden="true"></span>
+        <span>ANIREIL ДЛЯ ANDROID</span>
+        <span class="announcement-divider" aria-hidden="true"></span>
+        <span class="announcement-copy">Сообщество, личные пространства и игры</span>
+      </div>
     </div>
 
-    <header class="site-header" id="top">
-      <div class="nav-wrap">
-        <a class="brand" href="#top" aria-label="Anireil — на главную">
-          <img src="assets/brand-mark.svg" alt="" width="34" height="34">
-          <span>anireil<span class="brand-period">.</span></span>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#overview" data-tab-link="overview" aria-label="Anireil — главная">
+          <img src="assets/brand-mark.svg" alt="" width="38" height="38">
+          <span>anireil<span class="brand-dot">.</span></span>
         </a>
 
-        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
-          <span></span><span></span>
-        </button>
-
-        <nav class="site-nav" id="site-nav" aria-label="Главная навигация">
-          <a href="#app">Приложение</a>
-          <a href="#features">Возможности</a>
-          <a href="#community">Атмосфера</a>
-          <a href="#faq">Вопросы</a>
+        <nav class="tab-navigation" role="tablist" aria-label="Разделы сайта">
+          <button class="tab-button is-active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="overview" tabindex="0" data-tab="overview">Главная</button>
+          <button class="tab-button" id="tab-features" type="button" role="tab" aria-selected="false" aria-controls="features" tabindex="-1" data-tab="features">Возможности</button>
+          <button class="tab-button" id="tab-battleship" type="button" role="tab" aria-selected="false" aria-controls="battleship" tabindex="-1" data-tab="battleship">Морской бой</button>
+          <button class="tab-button" id="tab-community" type="button" role="tab" aria-selected="false" aria-controls="community" tabindex="-1" data-tab="community">Сообщество</button>
+          <button class="tab-button" id="tab-faq" type="button" role="tab" aria-selected="false" aria-controls="faq" tabindex="-1" data-tab="faq">Вопросы</button>
         </nav>
 
-        <a class="nav-cta" href="#download">Знакомство с Anireil <span aria-hidden="true">↗</span></a>
+        <a class="header-download" href="#download" data-tab-link="download">
+          Скачать <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </header>
 
-    <main id="main">
-      <section class="hero section-pad" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-mark">✳</span> НЕ ПРОСТО ПРИЛОЖЕНИЕ</div>
-          <h1 id="hero-title">Место, куда хочется <em>возвращаться.</em></h1>
-          <p class="hero-lede">Свои люди, личные пространства и игры — собранные в одном приложении. Без лишнего шума. С вниманием к маленьким деталям.</p>
-          <div class="hero-actions">
-            <a class="button button-dark" href="#features">Открыть Anireil <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="#app">Почувствовать атмосферу <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-meta">
-            <span class="meta-line"></span>
-            <span>ANDROID APPLICATION</span>
-            <span class="meta-separator">/</span>
-            <span>COMMUNITY · GAMES · YOU</span>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Иллюстрация интерфейса приложения Anireil">
-          <div class="art-note art-note-top"><span class="note-star">✳</span><span>ТВОЁ МЕСТО<br>В ANIREIL</span></div>
-          <div class="art-sun" aria-hidden="true"></div>
-          <div class="art-orbit art-orbit-one" aria-hidden="true"></div>
-          <div class="art-orbit art-orbit-two" aria-hidden="true"></div>
-          <div class="device-shadow" aria-hidden="true"></div>
-
-          <div class="device-frame">
-            <div class="device-camera" aria-hidden="true"></div>
-            <div class="device-screen">
-              <div class="phone-status">
-                <span>9:41</span>
-                <span class="phone-status-icons"><i></i><i></i><i></i></span>
-              </div>
-              <div class="phone-brand-row">
-                <span class="phone-logo">anireil<span>.</span></span>
-                <span class="phone-avatar">A</span>
-              </div>
-              <div class="phone-greeting">
-                <span class="phone-overline">ТВОЙ ВЕЧЕР · ANIREIL</span>
-                <strong>Привет,<br><em>ты дома.</em></strong>
-                <span class="greeting-spark" aria-hidden="true">✳</span>
-              </div>
-              <div class="phone-season-card">
-                <div class="season-card-orb" aria-hidden="true"></div>
-                <span class="phone-overline">МАЛЕНЬКИЙ МИР ANIREIL</span>
-                <strong>Побудь<br>своими.</strong>
-                <span class="season-card-caption">Там, где каждый на своём месте.</span>
-              </div>
-              <div class="phone-section-head">
-                <span>ТВОИ ПРОСТРАНСТВА</span>
-                <span>01 — 04</span>
-              </div>
-              <div class="phone-tiles">
-                <div class="phone-tile phone-tile-community"><span class="tile-symbol">◌</span><span>Люди</span></div>
-                <div class="phone-tile phone-tile-games"><span class="tile-symbol">▦</span><span>Игры</span></div>
-                <div class="phone-tile phone-tile-profile"><span class="tile-symbol">✳</span><span>Профиль</span></div>
-              </div>
-              <div class="phone-bottom-nav">
-                <span class="active"><i></i>Главная</span>
-                <span><i></i>Игры</span>
-                <span><i></i>Люди</span>
-                <span><i></i>Профиль</span>
-              </div>
+    <main id="main" class="site-main">
+      <section class="tab-panel is-active" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+        <div class="hero page-width">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> ANIREIL / ANDROID APPLICATION</p>
+            <h1>Место, где<br><em>свои.</em></h1>
+            <p class="hero-description">Anireil объединяет людей, личные профили и игры в одном Android-приложении. Создавай своё пространство, находи знакомых и оставайся на связи.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#download" data-tab-link="download">Перейти к загрузке <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#features" data-tab-link="features">Изучить приложение</a>
+            </div>
+            <div class="hero-caption">
+              <span class="caption-dot"></span>
+              <span>НАТИВНОЕ ПРИЛОЖЕНИЕ ДЛЯ ANDROID</span>
+              <span class="caption-divider">/</span>
+              <span>KOTLIN · JETPACK COMPOSE</span>
             </div>
           </div>
 
-          <div class="art-sticker sticker-orange"><span>made of<br>little moments</span><b>✳</b></div>
-          <div class="art-sticker sticker-blue"><span>ТВОИ<br>ЛЮДИ</span><b>↗</b></div>
-          <div class="art-caption"><span class="caption-index">FIG. 01</span><span>ОДНО ПРИЛОЖЕНИЕ.<br>МНОГО СВОЕГО.</span></div>
-          <div class="art-grain" aria-hidden="true"></div>
-        </div>
-        <div class="hero-bottomline">
-          <span>ЛИСТАЙ НИЖЕ</span>
-          <span class="scroll-arrow" aria-hidden="true">↓</span>
-          <span class="hero-bottom-note">ЗДЕСЬ НАЧИНАЕТСЯ ТВОЯ ИСТОРИЯ</span>
-        </div>
-      </section>
-
-      <section class="intro-band" id="app">
-        <div class="intro-band-inner">
-          <p class="section-index">01 / ИДЕЯ</p>
-          <h2>Не ещё один экран.<br><span>А своё маленькое место.</span></h2>
-          <div class="intro-side">
-            <p>Anireil объединяет то, ради чего мы возвращаемся в интернет: людей, общие интересы, игры и возможность быть собой.</p>
-            <a class="circle-link" href="#features" aria-label="Перейти к возможностям"><span>↓</span></a>
+          <div class="hero-visual" aria-label="Концептуальная иллюстрация интерфейса Anireil">
+            <div class="visual-circle visual-circle-one" aria-hidden="true"></div>
+            <div class="visual-circle visual-circle-two" aria-hidden="true"></div>
+            <div class="visual-label visual-label-top">ТВОЁ ПРОСТРАНСТВО<br>НАЧИНАЕТСЯ ЗДЕСЬ</div>
+            <div class="phone-device">
+              <div class="phone-camera" aria-hidden="true"></div>
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><span>● ◔ ▰</span></div>
+                <div class="phone-topline"><strong>anireil<span>.</span></strong><span class="phone-avatar">M</span></div>
+                <div class="phone-welcome">
+                  <span class="phone-kicker">ТВОЙ МИР · ANIREIL</span>
+                  <strong>Рады видеть<br><em>тебя здесь.</em></strong>
+                </div>
+                <div class="phone-feature">
+                  <div class="phone-feature-orb" aria-hidden="true"></div>
+                  <span class="phone-kicker">МАЛЕНЬКОЕ НАПОМИНАНИЕ</span>
+                  <strong>Оставайся<br>собой.</strong>
+                  <span class="phone-feature-note">Твоё место. Твой темп.</span>
+                </div>
+                <div class="phone-shortcuts">
+                  <div><span class="shortcut-icon">◌</span><span>Люди</span></div>
+                  <div><span class="shortcut-icon">▦</span><span>Игры</span></div>
+                  <div><span class="shortcut-icon">◇</span><span>Профиль</span></div>
+                </div>
+                <div class="phone-navigation"><span class="selected">Главная</span><span>Игры</span><span>Люди</span><span>Профиль</span></div>
+              </div>
+            </div>
+            <div class="visual-note visual-note-bottom"><strong>01</strong><span>ОДНО ПРИЛОЖЕНИЕ.<br>НЕСКОЛЬКО ТВОИХ МИРОВ.</span></div>
+            <div class="visual-spark visual-spark-one" aria-hidden="true">✳</div>
+            <div class="visual-spark visual-spark-two" aria-hidden="true">+</div>
           </div>
-          <div class="intro-decoration" aria-hidden="true">A<span>.</span></div>
         </div>
-      </section>
 
-      <section class="features-section section-pad" id="features" aria-labelledby="features-title">
-        <div class="section-heading">
+        <div class="overview-strip">
+          <div class="page-width overview-strip-inner">
+            <div><strong>Люди</strong><span>Поиск и профили участников</span></div>
+            <div><strong>Игры</strong><span>Морской бой с ИИ и игроками</span></div>
+            <div><strong>Профиль</strong><span>Настройка личного пространства</span></div>
+            <div><strong>Связь</strong><span>Подключение через Telegram</span></div>
+          </div>
+        </div>
+
+        <div class="intro-block page-width">
+          <div class="intro-number">01 / ИДЕЯ ANIREIL</div>
           <div>
-            <p class="section-index">02 / ЧТО ВНУТРИ</p>
-            <h2 id="features-title">Четыре стороны<br><em>одного мира.</em></h2>
+            <h2>Не просто ещё один экран.<br><span>А место, в котором есть своё.</span></h2>
+            <p>Мы собираем в одном приложении то, что делает онлайн-пространство живым: знакомых людей, возможность рассказать о себе и игры, в которые можно вернуться вместе.</p>
           </div>
-          <p class="section-heading-note">Каждая часть приложения отвечает за своё. Вместе они создают пространство, в котором есть место и общению, и игре, и тебе.</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="features" role="tabpanel" aria-labelledby="tab-features" tabindex="0" hidden>
+        <div class="page-width page-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 02 / ВОЗМОЖНОСТИ</p>
+          <h1>Всё важное.<br><em>В одном месте.</em></h1>
+          <p>У каждой части Anireil своя задача. Вместе они создают удобное пространство для общения, игр и личного самовыражения.</p>
         </div>
 
-        <div class="feature-grid">
+        <div class="page-width feature-grid">
           <article class="feature-card feature-card-people">
-            <div class="feature-card-top"><span>01 — PEOPLE</span><span class="feature-card-arrow">↗</span></div>
-            <div class="people-art" aria-hidden="true">
-              <div class="avatar-orb avatar-one">M</div>
-              <div class="avatar-orb avatar-two">K</div>
-              <div class="avatar-orb avatar-three">A</div>
-              <div class="avatar-orb avatar-four">R</div>
-              <span class="people-orbit"></span>
-              <span class="people-caption">тут свои</span>
+            <div class="feature-visual people-visual" aria-hidden="true">
+              <span class="avatar avatar-a">M</span><span class="avatar avatar-b">K</span><span class="avatar avatar-c">A</span><span class="avatar avatar-d">R</span>
+              <span class="orbit-ring"></span><span class="visual-caption">ТУТ СВОИ</span>
             </div>
-            <div class="feature-card-copy">
-              <h3>Люди, а не просто ники.</h3>
-              <p>Находи участников, отправляй заявки в друзья и открывай их публичные профили.</p>
+            <div class="feature-card-content">
+              <span class="feature-index">01 / PEOPLE</span>
+              <h2>Люди, а не просто ники.</h2>
+              <p>Ищи участников Anireil, открывай публичные профили и отправляй заявки в друзья. Знакомиться и находить своих становится проще.</p>
             </div>
-            <span class="feature-foot">СООБЩЕСТВО / ПРОФИЛИ</span>
           </article>
 
           <article class="feature-card feature-card-games">
-            <div class="feature-card-top"><span>02 — PLAY</span><span class="feature-card-arrow">↗</span></div>
-            <div class="game-art" aria-hidden="true">
-              <div class="game-art-board">
-                <span class="ship ship-a"></span><span class="ship ship-b"></span>
-                <span class="hit-dot hit-a"></span><span class="hit-dot hit-b"></span>
-                <span class="wave-line wave-one"></span><span class="wave-line wave-two"></span>
-              </div>
-              <div class="game-art-tag">YOUR NEXT MOVE</div>
+            <div class="feature-visual games-visual" aria-hidden="true">
+              <div class="mini-board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="board-marker marker-one"></span><span class="board-marker marker-two"></span>
+              <span class="visual-caption">YOUR NEXT MOVE</span>
             </div>
-            <div class="feature-card-copy">
-              <h3>Игры, в которых есть соперник.</h3>
-              <p>Игровой центр Anireil начинается с морского боя — против ИИ или другого участника.</p>
+            <div class="feature-card-content">
+              <span class="feature-index">02 / GAMES</span>
+              <h2>Игры с настоящим соперником.</h2>
+              <p>Игровой раздел начинается с морского боя. Можно сыграть против ИИ или другого участника, а затем следить за своей игровой статистикой.</p>
             </div>
-            <span class="feature-foot">ИГРЫ / МОРСКОЙ БОЙ</span>
           </article>
 
           <article class="feature-card feature-card-profile">
-            <div class="feature-card-top"><span>03 — IDENTITY</span><span class="feature-card-arrow">↗</span></div>
-            <div class="profile-art" aria-hidden="true">
-              <div class="profile-ticket">
-                <span class="ticket-label">ANIREIL ID</span>
-                <strong>YOUR<br>SPACE<span>.</span></strong>
-                <div class="ticket-line"></div>
-                <span class="ticket-caption">AVATAR · NAME · MOOD</span>
-              </div>
-              <div class="profile-flower">✳</div>
+            <div class="feature-visual profile-visual" aria-hidden="true">
+              <div class="profile-ticket"><span>ANIREIL ID</span><strong>YOUR<br>SPACE<span>.</span></strong><i></i><small>AVATAR · NAME · PROFILE</small></div>
+              <span class="profile-star">✳</span>
             </div>
-            <div class="feature-card-copy">
-              <h3>Профиль с характером.</h3>
-              <p>Настраивай имя, аватар и фон. Профиль — небольшая часть мира, которая действительно твоя.</p>
+            <div class="feature-card-content">
+              <span class="feature-index">03 / PROFILE</span>
+              <h2>Профиль с характером.</h2>
+              <p>Выбирай имя, аватар, фон и описание. Профиль помогает выразить себя и остаётся доступным другим участникам.</p>
             </div>
-            <span class="feature-foot">ПРОФИЛЬ / ПЕРСОНАЛИЗАЦИЯ</span>
           </article>
 
           <article class="feature-card feature-card-home">
-            <div class="feature-card-top"><span>04 — HOME</span><span class="feature-card-arrow">↗</span></div>
-            <div class="home-art" aria-hidden="true">
-              <div class="home-art-window">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                <span class="window-word">ANIREIL</span>
-                <span class="window-big">A place<br>to belong<span>.</span></span>
-                <span class="window-small">COMMUNITY · SINCE YOUR FIRST DAY</span>
-              </div>
-              <span class="home-art-stamp">EST.<br>2026</span>
+            <div class="feature-visual home-visual" aria-hidden="true">
+              <div class="home-window"><span>ANIREIL</span><strong>A place<br>to belong<span>.</span></strong><small>COMMUNITY · GAMES · YOU</small></div>
+              <span class="home-stamp">YOUR<br>SPACE</span>
             </div>
-            <div class="feature-card-copy">
-              <h3>Всё важное — рядом.</h3>
-              <p>Главный экран собирает в одном месте атмосферу сообщества и быстрые переходы к остальным разделам.</p>
+            <div class="feature-card-content">
+              <span class="feature-index">04 / HOME</span>
+              <h2>Главная без лишнего.</h2>
+              <p>Домашний экран помогает быстро перейти к нужному разделу и увидеть основные элементы своего пространства.</p>
             </div>
-            <span class="feature-foot">ГЛАВНАЯ / СОБЫТИЯ / ПЕРЕХОДЫ</span>
           </article>
         </div>
+
+        <div class="page-width tech-note">
+          <div class="tech-note-mark">A.</div>
+          <div><strong>Создано для Android, а не внутри браузера.</strong><p>Anireil — нативное приложение на Kotlin и Jetpack Compose. Сайт только рассказывает о приложении и не заменяет его интерфейс.</p></div>
+        </div>
       </section>
 
-      <section class="battleship-section section-pad" aria-labelledby="battleship-title">
-        <div class="battleship-inner">
-          <div class="battleship-copy">
-            <p class="section-index section-index-light">03 / GAME ROOM</p>
-            <p class="battleship-overline">ПЕРВЫЙ В ИГРОВОМ ЦЕНТРЕ</p>
-            <h2 id="battleship-title">Тишина перед<br><em>первым ходом.</em></h2>
-            <p>Морской бой в Anireil — отдельное игровое пространство. Расставь флот, выбери соперника и проверь, насколько далеко тебя заведёт стратегия.</p>
-            <div class="battleship-tags"><span>10 × 10</span><span>PvP</span><span>VS AI</span></div>
-            <a class="button button-paper" href="#download">Узнать о приложении <span aria-hidden="true">↗</span></a>
+      <section class="tab-panel" id="battleship" role="tabpanel" aria-labelledby="tab-battleship" tabindex="0" hidden>
+        <div class="page-width game-page">
+          <div class="game-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> 03 / ANIREIL GAME CENTER</p>
+            <h1>Тишина перед<br><em>первым ходом.</em></h1>
+            <p>Морской бой — первая игра игрового центра Anireil. Подготовь флот, выбери режим и сыграй против ИИ или другого участника.</p>
+            <div class="game-tags"><span>10 × 10</span><span>ИГРА С ИИ</span><span>ИГРА С УЧАСТНИКОМ</span></div>
+            <a class="button button-primary" href="#download" data-tab-link="download">Посмотреть загрузку <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="battleship-visual" aria-label="Декоративная иллюстрация игрового поля морского боя">
-            <div class="battleship-label"><span>SEA / 01</span><span>YOUR MOVE</span></div>
-            <div class="sea-grid" aria-hidden="true">
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell hit-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell hit-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell hit-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell ship-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
-              <span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span><span class="sea-cell"></span>
+
+          <div class="game-board-card">
+            <div class="board-card-top"><span>SEA / 01</span><span>ПРИМЕР ИГРОВОГО ПОЛЯ</span></div>
+            <div class="sea-board" role="img" aria-label="Схематичное поле морского боя с кораблями и отметками">
+              <span class="ship ship-horizontal"></span>
+              <span class="ship ship-vertical"></span>
+              <span class="ship ship-small"></span>
+              <span class="sea-hit hit-a"></span>
+              <span class="sea-hit hit-b"></span>
+              <span class="sea-miss miss-a"></span>
+              <span class="sea-miss miss-b"></span>
             </div>
-            <div class="battleship-footer"><span>FLEET READY</span><span class="battleship-coordinates">A — J / 01 — 10</span></div>
-            <div class="sea-seal">✳</div>
+            <div class="board-card-bottom"><span>FLEET READY</span><span>A — J / 01 — 10</span></div>
+            <div class="board-card-seal">✳</div>
           </div>
-          <div class="battleship-bottom-note"><span>STRATEGY HAS ITS OWN RHYTHM.</span><span>ANIREIL GAME CENTER / 001</span></div>
+        </div>
+        <div class="page-width game-details">
+          <div><span>01</span><strong>Подготовка</strong><p>Расставь корабли до начала матча и подготовь собственное поле.</p></div>
+          <div><span>02</span><strong>Соперник</strong><p>Выбери игру против ИИ или второго участника.</p></div>
+          <div><span>03</span><strong>Статистика</strong><p>Следи за результатами и возвращайся к новым партиям.</p></div>
         </div>
       </section>
 
-      <section class="community-section section-pad" id="community" aria-labelledby="community-title">
-        <div class="community-top">
-          <p class="section-index">04 / АТМОСФЕРА</p>
-          <span class="community-side-note">НЕ НУЖНО БЫТЬ КЕМ-ТО ДРУГИМ</span>
-        </div>
-        <div class="community-layout">
+      <section class="tab-panel" id="community" role="tabpanel" aria-labelledby="tab-community" tabindex="0" hidden>
+        <div class="page-width community-page">
           <div class="community-copy">
-            <h2 id="community-title">Ближе.<br>Теплее.<br><em>По-своему.</em></h2>
-            <p>Мы верим, что хорошие цифровые пространства не пытаются удержать внимание любой ценой. Они просто дают повод вернуться — к знакомым людям, любимым занятиям и собственным маленьким привычкам.</p>
-            <a class="text-link text-link-dark" href="#faq">Чуть больше об Anireil <span aria-hidden="true">→</span></a>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 04 / СООБЩЕСТВО</p>
+            <h1>Ближе.<br>Спокойнее.<br><em>По-своему.</em></h1>
+            <p>Хорошее цифровое пространство не должно постоянно требовать внимания. Оно просто даёт повод вернуться — к знакомым людям, общим интересам и собственным маленьким привычкам.</p>
           </div>
           <div class="community-art">
-            <div class="community-card community-card-main">
-              <span class="community-card-index">A NOTE TO SELF / 001</span>
-              <div class="community-card-word">make<br>yourself<br><em>at home.</em></div>
-              <div class="community-card-bottom"><span>ТВОЙ ТЕМП.</span><span>ТВОИ ЛЮДИ.</span><span>ТВОЯ ИСТОРИЯ.</span></div>
+            <div class="community-paper">
+              <span>ANIREIL / A NOTE TO SELF</span>
+              <strong>make<br>yourself<br><em>at home.</em></strong>
+              <div><span>ТВОЙ ТЕМП</span><span>ТВОИ ЛЮДИ</span><span>ТВОЯ ИСТОРИЯ</span></div>
             </div>
             <div class="community-orbit" aria-hidden="true"></div>
-            <div class="community-sticker">STAY<br>AWHILE</div>
-            <div class="community-art-caption">A SMALL SPACE<br>FOR BIG FEELINGS.</div>
+            <div class="community-bubble">STAY<br>AWHILE</div>
+          </div>
+        </div>
+        <div class="page-width community-principles">
+          <article><span>01</span><h2>Быть собой</h2><p>Настраивай профиль так, чтобы он отражал именно тебя.</p></article>
+          <article><span>02</span><h2>Находить своих</h2><p>Открывай участников и поддерживай связь с друзьями.</p></article>
+          <article><span>03</span><h2>Возвращаться к игре</h2><p>Проводить время вместе можно не только в переписке.</p></article>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="faq" role="tabpanel" aria-labelledby="tab-faq" tabindex="0" hidden>
+        <div class="page-width faq-page">
+          <div class="faq-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> 05 / ВОПРОСЫ</p>
+            <h1>Коротко<br><em>о главном.</em></h1>
+            <p>Ответы на самые частые вопросы об Anireil и его текущем статусе.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span>01</span><strong>Что такое Anireil?</strong><i></i></summary>
+              <div class="faq-answer"><p>Anireil — Android-приложение для сообщества, публичных профилей, поиска участников, друзей и игр.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>02</span><strong>На каких устройствах работает приложение?</strong><i></i></summary>
+              <div class="faq-answer"><p>Сейчас Anireil разрабатывается как нативное приложение для Android на Kotlin и Jetpack Compose.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>03</span><strong>Для чего нужно подключение Telegram?</strong><i></i></summary>
+              <div class="faq-answer"><p>Telegram используется для подключения аккаунта. После авторизации приложение обращается к серверу Anireil за данными профиля и доступными функциями.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>04</span><strong>Можно ли уже скачать приложение?</strong><i></i></summary>
+              <div class="faq-answer"><p>Публичный APK появится на этой странице после публикации проверенной релизной сборки. Отладочные версии для скачивания не предназначены.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>05</span><strong>Какие игры есть в Anireil?</strong><i></i></summary>
+              <div class="faq-answer"><p>Первой игрой игрового центра стал морской бой. Предусмотрены режимы против ИИ и другого участника.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary><span>06</span><strong>Где публикуются обновления?</strong><i></i></summary>
+              <div class="faq-answer"><p>Информация о версии и установочный файл будут прикрепляться к публичным релизам Anireil. Сайт автоматически показывает последний опубликованный стабильный релиз с APK.</p></div>
+            </details>
           </div>
         </div>
       </section>
 
-
-
-      <section class="faq-section section-pad" id="faq" aria-labelledby="faq-title">
-        <div class="faq-heading">
-          <p class="section-index">05 / НАПЕРЁД</p>
-          <h2 id="faq-title">Несколько<br><em>простых ответов.</em></h2>
-          <p>Если что-то осталось непонятным — здесь собрали главное о приложении.</p>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary><span>01</span><strong>Что такое Anireil?</strong><i></i></summary>
-            <div class="faq-answer"><p>Anireil — приложение для сообщества, в котором есть личные профили, поиск участников, друзья и игровой центр.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span>02</span><strong>Для каких устройств создаётся приложение?</strong><i></i></summary>
-            <div class="faq-answer"><p>Текущий проект — нативное приложение для Android. Оно создаётся на Kotlin и Jetpack Compose, а не как сайт внутри WebView.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span>03</span><strong>Зачем нужно подключение Telegram?</strong><i></i></summary>
-            <div class="faq-answer"><p>Telegram используется для подключения аккаунта. После авторизации приложение обращается к серверу Anireil за данными профиля и доступными функциями.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span>04</span><strong>Можно ли уже скачать публичную версию?</strong><i></i></summary>
-            <div class="faq-answer"><p>Публичная релизная сборка пока не опубликована. Здесь появится ссылка, когда будет подготовлен и проверен отдельный релизный пакет.</p></div>
-          </details>
-          <details class="faq-item">
-            <summary><span>05</span><strong>Какие игры доступны?</strong><i></i></summary>
-            <div class="faq-answer"><p>Первой игрой игрового центра стал морской бой. В документации приложения предусмотрены режимы против ИИ и другого участника.</p></div>
-          </details>
-        </div>
-      </section>
-
-      <section class="download-section section-pad" id="download" aria-labelledby="download-title">
-        <div class="download-shape download-shape-one" aria-hidden="true"></div>
-        <div class="download-shape download-shape-two" aria-hidden="true"></div>
-        <div class="download-content">
-          <p class="download-overline"><span></span> THE NEXT CHAPTER</p>
-          <h2 id="download-title">Скоро<br>увидимся <em>внутри.</em></h2>
-          <p>Мы готовим публичную версию Anireil для Android. Когда релизный пакет будет готов, здесь появится прямая ссылка на загрузку и информация о версии.</p>
-          <div class="download-status">
-            <span class="status-pulse" aria-hidden="true"></span>
-            <span>ПУБЛИЧНЫЙ РЕЛИЗ ЕЩЁ НЕ ОПУБЛИКОВАН</span>
+      <section class="tab-panel" id="download" role="tabpanel" aria-labelledby="tab-download" tabindex="0" hidden>
+        <div class="page-width download-page">
+          <div class="download-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> 06 / ЗАГРУЗКА</p>
+            <h1>Твоё знакомство<br><em>с Anireil.</em></h1>
+            <p>Здесь будет размещаться актуальная Android-сборка. Сайт проверяет опубликованный релиз и показывает файл, когда он готов.</p>
           </div>
-          <a class="button button-paper" href="https://github.com/anireilst/anireil-app" target="_blank" rel="noopener noreferrer">Сайт проекта на GitHub <span aria-hidden="true">↗</span></a>
+
+          <div class="release-card" aria-live="polite">
+            <div class="release-card-top">
+              <div class="release-app-icon"><img src="assets/brand-mark.svg" alt="" width="48" height="48"></div>
+              <div><span class="release-label">ANIREIL FOR ANDROID</span><h2>Установка приложения</h2><p id="release-status">Публичный релиз пока не опубликован.</p></div>
+              <span class="release-status-mark" id="release-status-mark" aria-hidden="true"></span>
+            </div>
+            <div class="release-meta" id="release-meta" hidden>
+              <span id="release-version"></span><span id="release-date"></span><span id="release-size"></span>
+            </div>
+            <a class="button button-primary download-button is-disabled" id="download-button" href="#" aria-disabled="true" tabindex="-1">Релиз готовится</a>
+            <p class="release-footnote">Ссылка появится только для опубликованного стабильного релиза с файлом <code>Anireil.apk</code>. Отладочные APK здесь не публикуются.</p>
+          </div>
         </div>
-        <div class="download-stamp" aria-hidden="true"><span>ANIREIL</span><strong>SOON</strong><span>FOR ANDROID</span><i>✳</i></div>
-        <div class="download-bottom"><span>MADE WITH ATTENTION.</span><span>NOT IN A HURRY. JUST WITH CARE.</span></div>
+
+        <div class="page-width release-help">
+          <div><span class="help-number">01</span><h2>Как появится файл?</h2><p>Готовая подписанная release-сборка будет прикреплена к релизу GitHub. После публикации сайт сам найдёт APK и покажет кнопку скачивания.</p></div>
+          <div><span class="help-number">02</span><h2>Нужна история версий?</h2><p>Все опубликованные версии будут собраны на одной странице. Там же можно будет посмотреть описание изменений.</p><a href="https://github.com/anireilst/anireil-app/releases" target="_blank" rel="noopener noreferrer">Открыть страницу релизов ↗</a></div>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-main">
-        <a class="brand brand-footer" href="#top">
-          <img src="assets/brand-mark.svg" alt="" width="34" height="34">
-          <span>anireil<span class="brand-period">.</span></span>
+      <div class="page-width footer-main">
+        <a class="brand footer-brand" href="#overview" data-tab-link="overview">
+          <img src="assets/brand-mark.svg" alt="" width="36" height="36">
+          <span>anireil<span class="brand-dot">.</span></span>
         </a>
-        <p>Место, куда хочется возвращаться.</p>
-        <a class="back-top" href="#top">НАВЕРХ <span aria-hidden="true">↑</span></a>
+        <p>Место, где люди, игры и личные пространства встречаются в одном приложении.</p>
+        <a class="back-top" href="#overview" data-tab-link="overview">На главную ↑</a>
       </div>
-      <div class="footer-bottom">
+      <div class="page-width footer-bottom">
         <span>© <span id="copyright-year">2026</span> ANIREIL</span>
-        <span>COMMUNITY, GAMES & LITTLE MOMENTS</span>
         <div class="footer-links">
           <a href="https://anireilst.github.io/" target="_blank" rel="noopener noreferrer">Основной сайт</a>
           <a href="https://anireilst.github.io/Anireil-Rules/" target="_blank" rel="noopener noreferrer">Правила</a>
+          <a href="https://github.com/anireilst/anireil-app" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </footer>
