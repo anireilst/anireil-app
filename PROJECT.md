@@ -23,11 +23,11 @@ Do not copy their layouts, graphics, wording, or brand systems. The goal is a re
 Working concept: **Anireil / a place to return to**.
 
 - Dark-first editorial design aligned with the Android application's visual direction.
-- Near-black graphite background: `#0c0b12`.
-- Raised plum / charcoal surfaces: `#15131f` and `#211d2c`.
-- Soft violet primary accent: `#a78bfa`, with deeper violet for secondary emphasis.
+- Near-black green-graphite background: `#0b1110`.
+- Raised charcoal / deep forest surfaces: `#141e1b` and `#1b2a24`.
+- Soft mint-teal primary accent: `#72cbb0`, with a deeper teal for secondary emphasis.
 - Warm muted gold: `#e7bd78` for small highlights.
-- Main text: `#f4f0fb`; secondary text: `#b8b1c8`.
+- Main text: `#f0f6f1`; secondary text: `#b5c4b9`.
 - Keep contrast comfortable; avoid pure-black panels and excessive neon/cyberpunk effects.
 - Strong typographic scale, serif italic contrast, asymmetrical but readable sections, restrained motion.
 - The website has no mascot character. Do not reintroduce one without an explicit new decision from the user.
@@ -71,7 +71,7 @@ Checked against `anireilst/Anireil-Android` documentation on 2026-12-13:
 
 ## Design update
 
-On 2026-12-13, the initial light editorial concept was replaced with a dark graphite-and-plum theme. The mascot illustration and its interaction were removed; the brand should stand on its own without a character mascot.
+On 2026-12-13, the initial light editorial concept was replaced with a dark graphite theme, then refined from violet to a restrained mint-teal accent palette. The mascot illustration and its interaction were removed; the brand should stand on its own without a character mascot.
 
 ## Remaining work
 

@@ -4,7 +4,7 @@
 
 ## Direction
 
-The website uses a dark editorial visual identity aligned with the Anireil Android app: graphite and plum surfaces, soft violet as the primary accent, restrained warm-gold details, expressive typography, generous spacing, and asymmetrical layouts.
+The website uses a dark editorial visual identity aligned with the Anireil Android app: green-graphite and deep forest surfaces, soft mint-teal as the primary accent, restrained warm-gold details, expressive typography, generous spacing, and asymmetrical layouts.
 
 ## Development
 

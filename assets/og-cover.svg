@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity=".34"/>
-      <stop offset="1" stop-color="#4b386f" stop-opacity=".04"/>
+      <stop offset="0" stop-color="#72cbb0" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#315b4d" stop-opacity=".04"/>
     </linearGradient>
     <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#29213d"/>
-      <stop offset="1" stop-color="#11101a"/>
+      <stop offset="0" stop-color="#29483a"/>
+      <stop offset="1" stop-color="#111a16"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#0c0b12"/>
+  <rect width="1200" height="630" fill="#0b1110"/>
   <circle cx="950" cy="250" r="260" fill="url(#glow)"/>
-  <circle cx="950" cy="250" r="210" fill="none" stroke="#a78bfa" stroke-opacity=".28"/>
-  <circle cx="950" cy="250" r="275" fill="none" stroke="#d9cafa" stroke-opacity=".13" stroke-dasharray="3 11"/>
-  <rect x="805" y="67" width="244" height="490" rx="34" fill="#37304a" stroke="#8070a8" stroke-width="2" transform="rotate(6 927 312)"/>
+  <circle cx="950" cy="250" r="210" fill="none" stroke="#72cbb0" stroke-opacity=".28"/>
+  <circle cx="950" cy="250" r="275" fill="none" stroke="#c6e8d7" stroke-opacity=".13" stroke-dasharray="3 11"/>
+  <rect x="805" y="67" width="244" height="490" rx="34" fill="#273c32" stroke="#5b8b72" stroke-width="2" transform="rotate(6 927 312)"/>
   <rect x="818" y="81" width="218" height="462" rx="26" fill="url(#screen)" transform="rotate(6 927 312)"/>
-  <rect x="890" y="97" width="74" height="12" rx="6" fill="#0c0b12" transform="rotate(6 927 312)"/>
+  <rect x="890" y="97" width="74" height="12" rx="6" fill="#0b1110" transform="rotate(6 927 312)"/>
   <circle cx="926" cy="209" r="61" fill="#e7bd78" fill-opacity=".9"/>
-  <rect x="855" y="294" width="145" height="88" rx="12" fill="#3e315a" transform="rotate(6 927 338)"/>
-  <rect x="855" y="402" width="66" height="48" rx="8" fill="#292238" transform="rotate(6 888 426)"/>
-  <rect x="934" y="402" width="66" height="48" rx="8" fill="#312941" transform="rotate(6 967 426)"/>
-  <text x="72" y="148" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#f4f0fb">anireil.</text>
-  <text x="72" y="286" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-6" fill="#f4f0fb">Место, куда</text>
-  <text x="72" y="386" font-family="Georgia,serif" font-size="88" font-style="italic" fill="#b9a5ff">хочется возвращаться.</text>
-  <text x="76" y="472" font-family="Arial,sans-serif" font-size="21" letter-spacing="4" fill="#aaa2b8">COMMUNITY · GAMES · YOU</text>
-  <rect x="72" y="526" width="66" height="7" rx="3.5" fill="#a78bfa"/>
-  <text x="155" y="534" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#aaa2b8">ANIREIL FOR ANDROID</text>
+  <rect x="855" y="294" width="145" height="88" rx="12" fill="#29483a" transform="rotate(6 927 338)"/>
+  <rect x="855" y="402" width="66" height="48" rx="8" fill="#1d3027" transform="rotate(6 888 426)"/>
+  <rect x="934" y="402" width="66" height="48" rx="8" fill="#243b30" transform="rotate(6 967 426)"/>
+  <text x="72" y="148" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#f0f6f1">anireil.</text>
+  <text x="72" y="286" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-6" fill="#f0f6f1">Место, куда</text>
+  <text x="72" y="386" font-family="Georgia,serif" font-size="88" font-style="italic" fill="#8ed7bd">хочется возвращаться.</text>
+  <text x="76" y="472" font-family="Arial,sans-serif" font-size="21" letter-spacing="4" fill="#a8b9ad">COMMUNITY · GAMES · YOU</text>
+  <rect x="72" y="526" width="66" height="7" rx="3.5" fill="#72cbb0"/>
+  <text x="155" y="534" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#a8b9ad">ANIREIL FOR ANDROID</text>
 </svg>
