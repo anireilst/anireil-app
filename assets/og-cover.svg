@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f1ecdf"/>
+  <circle cx="965" cy="214" r="190" fill="#e7c972"/>
+  <circle cx="965" cy="214" r="245" fill="none" stroke="#273b33" stroke-opacity=".22"/>
+  <circle cx="965" cy="214" r="295" fill="none" stroke="#273b33" stroke-opacity=".14" stroke-dasharray="3 10"/>
+  <rect x="800" y="80" width="245" height="455" rx="30" fill="#273b33" transform="rotate(6 922 307)"/>
+  <rect x="812" y="93" width="221" height="430" rx="23" fill="#111a17" transform="rotate(6 922 307)"/>
+  <rect x="883" y="108" width="70" height="12" rx="6" fill="#0c1411" transform="rotate(6 922 307)"/>
+  <text x="72" y="150" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#273b33">anireil.</text>
+  <text x="72" y="300" font-family="Arial,sans-serif" font-size="90" font-weight="700" letter-spacing="-6" fill="#273b33">Место, куда</text>
+  <text x="72" y="398" font-family="Georgia,serif" font-size="94" font-style="italic" fill="#e9784d">хочется возвращаться.</text>
+  <text x="76" y="478" font-family="Arial,sans-serif" font-size="22" letter-spacing="4" fill="#596a60">COMMUNITY · GAMES · YOU</text>
+  <rect x="72" y="525" width="66" height="7" rx="3.5" fill="#e9784d"/>
+  <text x="155" y="533" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#596a60">ANIREIL FOR ANDROID</text>
+</svg>
