@@ -1,0 +1,49 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+const js = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const errors = [];
+const check = (condition, message) => { if (!condition) errors.push(message); };
+
+check(/<html\\s+lang="ru"/i.test(html), 'index.html must declare lang=ru');
+check(/<meta\\s+name="viewport"/i.test(html), 'viewport meta tag is missing');
+check(/<title>[^<]+<\\/title>/i.test(html), 'page title is missing');
+check(/<main\\b/i.test(html), 'semantic main element is missing');
+check(css.includes('prefers-reduced-motion'), 'reduced-motion styles are missing');
+
+const ids = [...html.matchAll(/\\sid="([^"]+)"/g)].map((match) => match[1]);
+const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+duplicates.forEach((id) => errors.push('duplicate id: ' + id));
+const idSet = new Set(ids);
+const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+anchors.forEach((id) => check(idSet.has(id), 'anchor target not found: #' + id));
+
+const imageTags = [...html.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+imageTags.forEach((tag, index) => check(/\\balt=/.test(tag), 'img element ' + (index + 1) + ' is missing alt text'));
+
+const localReferences = [];
+for (const match of html.matchAll(/\\b(?:src|href)="([^"]+)"/g)) {
+  const value = match[1];
+  if (value.startsWith('#') || value.startsWith('https://') || value.startsWith('http://') || value.startsWith('mailto:') || value.startsWith('tel:') || value.startsWith('data:') || value.startsWith('//')) continue;
+  const cleanPath = value.split(/[?#]/, 1)[0];
+  if (cleanPath && !cleanPath.endsWith('/')) localReferences.push(cleanPath);
+}
+for (const reference of localReferences) {
+  const resolved = path.resolve(root, reference);
+  check(resolved.startsWith(root + path.sep), 'local reference escapes repository: ' + reference);
+  check(fs.existsSync(resolved), 'local file not found: ' + reference);
+}
+
+check((css.match(/{/g) || []).length === (css.match(/}/g) || []).length, 'CSS braces are unbalanced');
+check(js.includes('menu-toggle'), 'mobile navigation interaction is missing');
+check(js.includes('rostikButton'), 'Rostik interaction is missing');
+
+if (errors.length) {
+  console.error('Website checks failed:');
+  errors.forEach((error) => console.error('- ' + error));
+  process.exit(1);
+}
+console.log('Website checks passed: ' + ids.length + ' IDs, ' + anchors.length + ' anchors, ' + localReferences.length + ' local references, ' + imageTags.length + ' images.');
