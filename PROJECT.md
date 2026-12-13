@@ -4,81 +4,86 @@ Updated: 2026-12-13
 
 ## Purpose
 
-Build a standalone official website for the Anireil Android application. This is a product presentation and release-information site, not a web version of the Android app.
+Build the official static website for the Anireil Android application. This is a product presentation and public release-information site, not a web version of the Android app.
 
-The website lives in the public repository `anireilst/anireil-app`. Keep it separate from `Anireil-Server` and do not add website routes to the bot's existing Express runtime unless an explicit architecture decision is made later.
+Repository: \`anireilst/anireil-app\`. Keep it separate from \`Anireil-Server\` and do not add website routes to the bot's Express runtime without an explicit architecture decision.
 
-## Reference review
+## Current visual direction
 
-The user supplied three reference websites and their open browser tabs were readable through the connected browser:
+**Light editorial interface / Anireil.**
 
-- Project Abyss — use the sense of a distinct world, atmosphere, strong hero, editorial sections, and small interactive details as inspiration.
-- Lil Pets — use clear information architecture, well-sequenced explanations, helpful navigation, and scenario-based presentation.
-- Edashevskaya — use expressive typography, confident headings, asymmetric composition, and proof/feature blocks.
+- Warm off-white page background: \`#f7f9f7\`.
+- White cards and navigation surfaces.
+- Dark graphite-green text: \`#1c2822\`.
+- Restrained green accent: \`#287a5e\`.
+- Soft sage and mint surfaces for decoration.
+- Comfortable contrast and readable text sizes.
+- Distinctive but calm typography, generous spacing, subtle depth and lightweight motion.
+- No mascot character. Do not reintroduce one without an explicit new decision.
 
-Do not copy their layouts, graphics, wording, or brand systems. The goal is a recognizably Anireil visual identity.
+## Information architecture
 
-## Visual direction
+The site is organized as tabs, not one continuous landing-page scroll:
 
-Working concept: **Anireil / a place to return to**.
+1. Overview
+2. Features
+3. Battleship
+4. Community
+5. FAQ
+6. Download
 
-- Dark-first editorial design aligned with the Android application's visual direction.
-- Near-black green-graphite background: `#0b1110`.
-- Raised charcoal / deep forest surfaces: `#141e1b` and `#1b2a24`.
-- Soft mint-teal primary accent: `#72cbb0`, with a deeper teal for secondary emphasis.
-- Warm muted gold: `#e7bd78` for small highlights.
-- Main text: `#f0f6f1`; secondary text: `#b5c4b9`.
-- Keep contrast comfortable; avoid pure-black panels and excessive neon/cyberpunk effects.
-- Strong typographic scale, serif italic contrast, asymmetrical but readable sections, restrained motion.
-- The website has no mascot character. Do not reintroduce one without an explicit new decision from the user.
+Only one tab panel is visible at a time. Tabs support mouse/touch, keyboard arrow navigation, Home/End, deep links through the URL hash, and reduced-motion preferences.
 
 ## Current product facts
 
-Checked against `anireilst/Anireil-Android` documentation on 2026-12-13:
+Checked against the Android project documentation on 2026-12-13:
 
 - Android client is native Kotlin + Jetpack Compose, not a WebView.
 - Main destinations are Home, Games, Members/People, and Profile.
 - Features include Telegram account connection, public member search/profiles, friend requests, profile customization, and Battleship versus AI or another participant.
 - The Android app talks to HTTPS backend APIs. MongoDB is server-side only.
-- The Android repo distinguishes the stable debug package `uz.anireil.app.debug` from the reserved release package `uz.anireil.app`.
+- Debug package ID: \`uz.anireil.app.debug\`.
+- Reserved release package ID: \`uz.anireil.app\`.
 
-## Download and release accuracy
+## Public download and release flow
 
-- Do not expose debug APKs as public downloads.
-- Do not claim the public release is available until a verified release build and distribution flow exist.
-- Current landing page should clearly say that the public release package is not yet published.
-- Add a download link only after its exact destination is verified.
-- Release information may later come from a small public metadata endpoint or GitHub Releases, once that contract is selected.
+- The Android source repository is private, so the public website must not link to it for public downloads.
+- The website repository is public and is used as the public distribution location for release attachments.
+- Publish the signed release APK as an asset on a normal GitHub Release in this repository.
+- The exact asset filename required by the website is \`Anireil.apk\`.
+- Do not use the debug APK/package \`uz.anireil.app.debug\`.
+- The website reads \`https://api.github.com/repos/anireilst/anireil-app/releases/latest\`.
+- It enables the download link only when the latest stable published release contains a non-empty asset named exactly \`Anireil.apk\`.
+- Drafts and prereleases are not treated as public downloads.
+- If the API is unavailable, show a safe fallback and keep the APK link disabled.
+- Uploads are performed by the repository owner in GitHub Releases; there is no public upload form or server-side upload endpoint.
 
 ## Technical architecture
 
-- Static HTML, CSS, and vanilla JavaScript. No app runtime, no database access, and no secret configuration in this repository.
+- Static HTML, CSS, vanilla JavaScript.
+- No backend runtime, database access, or secrets.
 - Responsive layout for mobile and desktop.
-- Use semantic HTML, keyboard-accessible controls, reduced-motion support, and lightweight assets.
-- GitHub Pages is the proposed hosting target. Enable repository Pages settings only after checking the workflow and desired custom domain.
-- Do not hardcode a canonical URL or custom domain until the user chooses one.
-- External font loading is optional enhancement; include robust local/system fallbacks.
+- Semantic accessible tabs and panels.
+- Keyboard navigation and \`prefers-reduced-motion\` support.
+- Do not expose any debug or unverified package.
+- Do not claim a release is available without a verified public release asset.
+- External fonts are not required; system font fallbacks keep the page readable when offline.
 
-## Current implementation
+## Current files
 
-- `index.html`: one-page product landing page with app overview, features, Battleship, community mood, FAQ, and release status.
-- `styles.css`: responsive editorial design system.
-- `app.js`: mobile navigation, header state, scroll reveals, and dynamic footer year.
-- `scripts/check-site.mjs`: dependency-free structural and local-asset validation.
-- `.github/workflows/quality.yml`: JavaScript syntax and static-site checks on pull requests.
-- `assets/`: original SVG brand and product illustrations.
-- `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
+- \`index.html\`: six tab panels and shared navigation/footer.
+- \`styles.css\`: light visual system, responsive layout, and restrained animations.
+- \`app.js\`: accessible tab navigation, URL hash support, and GitHub Releases lookup.
+- \`scripts/check-site.mjs\`: dependency-free structural, accessibility, and local-asset checks.
+- \`assets/brand-mark.svg\`: Anireil brand mark.
+- \`assets/og-cover.svg\`: social preview.
+- \`.github/workflows/quality.yml\`: JavaScript syntax and static-site validation.
+- \`.github/workflows/pages.yml\`: GitHub Pages deployment.
 
-## Design update
+## Follow-up checklist
 
-On 2026-12-13, the initial light editorial concept was replaced with a dark graphite theme, then refined from violet to a restrained mint-teal accent palette. The mascot illustration and its interaction were removed; the brand should stand on its own without a character mascot.
-
-## Remaining work
-
-- Review page rendering in a real browser at desktop and mobile widths.
-- Compare the illustrated app mockup with current app screenshots when screenshots become available; do not present the CSS mockup as a real screenshot.
-- Review accessibility, broken links, and HTML/CSS/JS validity.
-- Confirm the actual release process and exact download target before publishing download controls.
-- Confirm whether privacy/terms pages should be hosted here or linked to existing Anireil documents.
-- Choose the custom domain and set canonical metadata / sitemap if needed.
-- Enable GitHub Pages in repository settings and verify the first deployment.
+- Review the published page in a real browser at mobile and desktop widths.
+- Verify the first GitHub Pages deployment and public URL.
+- Publish the first signed stable release APK through the Releases workflow above.
+- Confirm whether privacy/terms pages should live here or remain on the existing Anireil rules site.
+- Choose a custom domain before setting canonical URLs.
