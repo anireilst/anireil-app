@@ -145,8 +145,6 @@
       downloadButton.removeAttribute("tabindex");
       downloadButton.classList.remove("is-disabled");
       downloadButton.innerHTML = 'Скачать Anireil.apk <span aria-hidden="true">↓</span>';
-      downloadButton.setAttribute("target", "_blank");
-      downloadButton.setAttribute("rel", "noopener noreferrer");
 
       const tag = release.tag_name || release.name || "Последняя версия";
       if (releaseVersion) releaseVersion.textContent = tag;
