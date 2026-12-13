@@ -63,7 +63,9 @@ Checked against `anireilst/Anireil-Android` documentation on 2026-12-13:
 
 - `index.html`: one-page product landing page with app overview, features, Battleship, community mood, Rostik, FAQ, and release status.
 - `styles.css`: responsive editorial design system.
-- `app.js`: mobile navigation, header state, scroll reveals, and Rostik interaction.
+- `app.js`: mobile navigation, header state, scroll reveals, Rostik interaction, and dynamic footer year.
+- `scripts/check-site.mjs`: dependency-free structural and local-asset validation.
+- `.github/workflows/quality.yml`: JavaScript syntax and static-site checks on pull requests.
 - `assets/`: original SVG brand and product illustrations.
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
 
