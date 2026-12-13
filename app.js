@@ -7,6 +7,9 @@
   const rostikButton = document.querySelector(".rostik-button");
   const rostikSpeech = document.querySelector(".rostik-speech");
 
+  const yearLabel = document.querySelector("#copyright-year");
+  if (yearLabel) yearLabel.textContent = String(new Date().getFullYear());
+
   const updateHeader = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
   };
