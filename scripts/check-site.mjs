@@ -24,6 +24,8 @@ check((html.match(/role="tab"/g) || []).length === 6, "every panel must have a m
 check(js.includes("ArrowRight") && js.includes("ArrowLeft"), "keyboard tab navigation is missing");
 check(js.includes("/releases/latest"), "latest GitHub release lookup is missing");
 check(js.includes('asset.name.toLowerCase() === "anireil.apk"'), "download must require the exact Anireil.apk asset");
+check(!/downloadButton\.setAttribute\(["']target["'],\s*["_']_blank["_']\)/.test(js), "APK download must stay in the current tab");
+check(!/id="download-button"[^>]*target="_blank"/i.test(html), "APK download link must not open a new tab");
 check(!/rostik|ростик/i.test(html + css + js), "legacy mascot markup or behavior remains");
 
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
