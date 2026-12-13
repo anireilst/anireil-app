@@ -2,20 +2,35 @@
 
 Официальный сайт Android-приложения Anireil.
 
-## Direction
+## Визуальное направление
 
-The website uses a dark editorial visual identity aligned with the Anireil Android app: green-graphite and deep forest surfaces, soft mint-teal as the primary accent, restrained warm-gold details, expressive typography, generous spacing, and asymmetrical layouts.
+Светлый интерфейс с белыми поверхностями, мягким серо-зелёным фоном, тёмной типографикой и сдержанным зелёным акцентом. Навигация построена как набор отдельных вкладок: одновременно виден только выбранный раздел. Для переходов используются доступные кнопки вкладок, управление клавиатурой и адресные ссылки вида \`#features\`.
 
-## Development
+Анимации лёгкие: плавное появление вкладок, движение декоративных элементов и hover-состояния. Для \`prefers-reduced-motion\` предусмотрено отключение движения.
 
-The site is intentionally static HTML, CSS, and JavaScript. It has no runtime server and does not connect directly to MongoDB. Public download links and release metadata must only be added when a verified release build and distribution flow exist.
+## Разработка
 
-See [PROJECT.md](PROJECT.md) for architecture, design decisions, and the implementation checklist.
+Сайт сделан на статических HTML, CSS и vanilla JavaScript. Сервер приложения, MongoDB и секретные ключи здесь не используются.
 
-## Local preview
+Откройте \`index.html\` в браузере или запустите любой статический сервер из корня репозитория.
 
-Open `index.html` in a browser, or run any static development server from the repository root.
+## Как публиковать APK
 
-## Deployment
+Публичные установочные файлы хранятся во **вложениях GitHub Releases этого репозитория сайта**. Это позволяет раздавать APK публично, не открывая закрытый репозиторий Android-клиента.
 
-A GitHub Actions workflow will publish the static site through GitHub Pages after Pages is enabled for this repository.
+1. Соберите и проверьте подписанный **release APK** приложения. Его package ID должен быть \`uz.anireil.app\`.
+2. Не используйте debug-сборку с package ID \`uz.anireil.app.debug\`.
+3. Откройте [GitHub Releases](https://github.com/anireilst/anireil-app/releases).
+4. Нажмите **Draft a new release**, создайте тег версии, например \`v0.2.5\`, и укажите понятное название релиза.
+5. Прикрепите готовый APK с точным именем **\`Anireil.apk\`**.
+6. Опубликуйте релиз как обычный стабильный релиз: не оставляйте его черновиком и не отмечайте как Pre-release.
+
+Сайт проверяет публичный endpoint \`/releases/latest\`. Когда у последнего стабильного релиза появится непустой файл \`Anireil.apk\`, вкладка «Скачать» автоматически покажет версию, дату, размер и прямую ссылку. Пока файла нет, кнопка скачивания неактивна. Проверяются только файлы с точным именем, поэтому случайный debug APK не станет публичной загрузкой из-за одного лишь расширения \`.apk\`.
+
+**Важно:** у сайта нет формы анонимной загрузки файлов. Публикация релиза выполняется владельцем репозитория через GitHub; это защищает страницу от подмены APK посторонними пользователями.
+
+## Публикация сайта
+
+GitHub Actions проверяет JavaScript и структуру сайта. Workflow Pages публикует содержимое репозитория через GitHub Pages после включения Pages в настройках репозитория.
+
+Подробные решения и ограничения описаны в [PROJECT.md](PROJECT.md).
